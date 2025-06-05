@@ -1,0 +1,135 @@
+.trustedBy {
+  background: linear-gradient(90deg, #fffbe6 0%, #fafafa 100%);
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+
+  // Decorative blurred circles for subtle depth
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+  }
+  &::before {
+    width: 180px;
+    height: 180px;
+    background: #f59330;
+    left: -60px;
+    top: -60px;
+  }
+  &::after {
+    width: 120px;
+    height: 120px;
+    background: #9a530b;
+    right: -40px;
+    bottom: -40px;
+  }
+
+  .container {
+    max-width: 90vw;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    color: #d6b77a;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+
+    // Animated "Trusted by" text
+    span {
+      color: #9a530b;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-right: 18px;
+      position: relative;
+      animation: fadeInTrusted 1.2s cubic-bezier(.77,0,.18,1);
+      &::after {
+        content: "";
+        display: block;
+        width: 36px;
+        height: 3px;
+        background: linear-gradient(90deg, #f59330 0%, #fffbe6 100%);
+        border-radius: 2px;
+        margin-top: 6px;
+        animation: underlineGrow 1.2s cubic-bezier(.77,0,.18,1) forwards;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+    }
+    @keyframes fadeInTrusted {
+      from { opacity: 0; transform: translateY(-10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes underlineGrow {
+      to { transform: scaleX(1);}
+    }
+
+    img {
+      height: 70px;
+      object-fit: contain;
+      filter: grayscale(0.5) brightness(0.95) drop-shadow(0 2px 8px rgba(245,147,48,0.07));
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s, transform 0.2s;
+      border-radius: 10px;
+
+      &:hover {
+        filter: grayscale(0) brightness(1.08) drop-shadow(0 4px 16px rgba(245,147,48,0.13));
+        opacity: 1;
+        transform: scale(1.07) rotate(-2deg);
+        background: rgba(255,255,255,0.7);
+      }
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+    height: 140px;
+    .container {
+      gap: 30px;
+      img {
+        height: 48px;
+      }
+      span {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    height: 160px;
+    .container {
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+
+      span {
+        display: none;
+      }
+      img {
+        flex-basis: calc(50% - 20px);
+        max-width: calc(50% - 20px);
+        height: 38px;
+
+        &:nth-child(5) {
+          display: none;
+        }
+      }
+    }
+    &::before, &::after {
+      display: none;
+    }
+  }
+}

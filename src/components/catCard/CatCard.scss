@@ -1,0 +1,107 @@
+.catCard {
+  width: 250px;
+  height: 344px;
+  color: white;
+  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 1.5px 4px rgba(0,0,0,0.12);
+  transition: transform 0.25s cubic-bezier(.4,2,.6,1), box-shadow 0.25s;
+
+  &:hover {
+    transform: scale(1.045) translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.22), 0 3px 8px rgba(0,0,0,0.16);
+
+    img {
+      filter: brightness(0.92) blur(0.5px);
+      transform: scale(1.04);
+    }
+
+    .desc, .title {
+      backdrop-filter: blur(8px) brightness(1.1);
+      background: rgba(30, 30, 40, 0.32);
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30,30,40,0.45) 0%, rgba(0,0,0,0.15) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: filter 0.25s, transform 0.25s;
+    z-index: 0;
+    position: relative;
+  }
+
+  .desc {
+    font-weight: 300;
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: rgba(30, 30, 40, 0.22);
+    backdrop-filter: blur(4px);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.25s, backdrop-filter 0.25s;
+  }
+
+  .title {
+    position: absolute;
+    top: 54px;
+    left: 18px;
+    font-size: 1.45rem;
+    font-weight: 600;
+    z-index: 2;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(30, 30, 40, 0.22);
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.25s, backdrop-filter 0.25s;
+  }
+}
+
+@media (max-width: 900px) {
+  .catCard {
+    width: 45vw;
+    height: 260px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 600px) {
+  a {
+    display: flex;
+    justify-content: center;
+    .catCard {
+      width: 90vw;
+      height: 220px;
+      border-radius: 12px;
+      .desc, .title {
+        left: 10px;
+        top: 10px;
+        padding: 4px 10px;
+        font-size: 0.95rem;
+      }
+      .title {
+        top: 38px;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}

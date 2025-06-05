@@ -1,0 +1,130 @@
+.slide {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 100px 0;
+  background: linear-gradient(120deg, #fffbe6 0%, #f7d9b1 100%);
+  position: relative;
+
+  .container {
+    width: 90vw;
+    position: relative;
+    border-radius: 22px;
+    box-shadow: 0 4px 24px rgba(245,147,48,0.07);
+    background: rgba(255,255,255,0.7);
+    padding: 18px 0;
+  }
+
+  .carousel-initialized {
+    position: static;
+  }
+
+  .carousel-prev,
+  .carousel-next {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, #fffbe6 0%, #f59330 100%);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    box-shadow: 0 2px 12px rgba(245,147,48,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    border: 2px solid #fffbe6;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      background: linear-gradient(135deg, #f59330 0%, #fffbe6 100%);
+      box-shadow: 0 6px 24px rgba(245,147,48,0.18);
+      transform: scale(1.08);
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 28px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+  }
+
+  .carousel-prev {
+    left: -32px;
+    &::before {
+      background-image: url("https://cdn-icons-png.flaticon.com/512/271/271220.png");
+    }
+  }
+  .carousel-next {
+    right: -14px;
+    &::before {
+      background-image: url("/img/right-arrow.png");
+    }
+  }
+
+  // Decorative floating icon
+  &::after {
+    content: "⏩";
+    position: absolute;
+    bottom: 18px;
+    right: 38px;
+    font-size: 2.2rem;
+    color: #f59330;
+    opacity: 0.09;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatSlide 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes floatSlide {
+    from { transform: translateY(0);}
+    to { transform: translateY(10px);}
+  }
+
+  @media (max-width: 900px) {
+    .container {
+      width: 98vw;
+      padding: 8px 0;
+    }
+    .carousel-prev,
+    .carousel-next {
+      width: 44px;
+      height: 44px;
+      &::before {
+        width: 22px;
+        height: 22px;
+      }
+    }
+    .carousel-prev { left: -18px; }
+    .carousel-next { right: -8px; }
+  }
+
+  @media (max-width: 600px) {
+    padding: 18px 0 60px 0;
+    .container {
+      width: 98vw;
+      padding: 0;
+      border-radius: 12px;
+    }
+    .carousel-prev,
+    .carousel-next {
+      width: 36px;
+      height: 36px;
+      &::before {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    .carousel-prev { left: 0; }
+    .carousel-next { right: 0; }
+    &::after {
+      font-size: 1.2rem;
+      bottom: 6px;
+      right: 10px;
+    }
+  }
+}

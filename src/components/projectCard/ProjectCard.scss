@@ -1,0 +1,113 @@
+.projectCard {
+  width: 315px;
+  height: 300px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fffbe6 0%, #f59330 100%);
+  box-shadow: 0 4px 24px rgba(245,147,48,0.10), 0 1.5px 6px rgba(0,0,0,0.04);
+  position: relative;
+  transition: box-shadow 0.3s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(245,147,48,0.18), 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-6px) scale(1.025);
+  }
+
+  img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 0 0 18px 18px;
+    transition: filter 0.3s, transform 0.3s;
+    box-shadow: 0 2px 12px rgba(245,147,48,0.08);
+
+    &:hover {
+      filter: brightness(0.97) saturate(1.1);
+      transform: scale(1.03);
+    }
+  }
+
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 18px 10px 18px;
+
+    img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f59330;
+      box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+      transition: border 0.2s;
+    }
+
+    .texts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #9a530b;
+        margin: 0;
+        letter-spacing: 0.2px;
+        text-shadow: 0 1px 4px rgba(245,147,48,0.04);
+      }
+
+      span {
+        font-size: 14px;
+        font-weight: 400;
+        color: #62646a;
+        letter-spacing: 0.1px;
+        transition: color 0.2s;
+      }
+    }
+  }
+
+  // Decorative floating icon
+  &::after {
+    content: "★";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 1.3rem;
+    color: #f59330;
+    opacity: 0.13;
+    pointer-events: none;
+    filter: blur(1px);
+    z-index: 2;
+    animation: floatStar 3.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatStar {
+    from { transform: translateY(0); }
+    to { transform: translateY(10px); }
+  }
+}
+
+@media (max-width: 600px) {
+  .projectCard {
+    width: 90vw !important;
+    height: auto;
+    .info {
+      padding-left: 10px;
+      padding-right: 10px;
+      img {
+        width: 32px;
+        height: 32px;
+      }
+      .texts {
+        h2 {
+          font-size: 15px;
+        }
+        span {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

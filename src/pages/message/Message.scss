@@ -1,0 +1,259 @@
+.message {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #fffbe6 0%, #f7d9b1 100%);
+  position: relative;
+  overflow: hidden;
+
+  // Decorative blurred background
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+  }
+  &::before {
+    width: 220px;
+    height: 220px;
+    background: #f59330;
+    left: -80px;
+    top: 60px;
+  }
+  &::after {
+    width: 180px;
+    height: 180px;
+    background: #9a530b;
+    right: -60px;
+    bottom: 80px;
+  }
+
+  .container {
+    width: 80vw;
+    margin: 50px;
+    background: rgba(255,255,255,0.93);
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(245,147,48,0.10);
+    position: relative;
+    z-index: 1;
+    padding: 36px 32px 24px 32px;
+    display: flex;
+    flex-direction: column;
+
+    .breadcrumbs {
+      font-weight: 450;
+      font-size: 0.9rem;
+      color: #9a530b;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+
+      a {
+        text-decoration: none;
+        color: #9a530b;
+        font-weight: 600;
+        transition: color 0.2s;
+        &:hover {
+          text-decoration: underline;
+          text-decoration-color: #f59330;
+          text-decoration-thickness: 2px;
+          color: #f59330;
+        }
+      }
+    }
+
+    .messages {
+      margin: 40px 0px;
+      padding: 40px 0px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-height: 60vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #f59330 #fffbe6;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+        background: #fffbe6;
+        border-radius: 8px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #f59330;
+        border-radius: 8px;
+      }
+
+      .item {
+        display: flex;
+        gap: 20px;
+        max-width: 600px;
+        font-size: 18px;
+        align-items: flex-end;
+        position: relative;
+
+        &.owner {
+          flex-direction: row-reverse;
+          align-self: flex-end;
+
+          p {
+            max-width: 500px;
+            border-radius: 20px 0px 20px 20px;
+            background: linear-gradient(90deg, #f59330 60%, #9a530b 100%);
+            color: white;
+            box-shadow: 0 2px 12px rgba(245,147,48,0.10);
+            animation: floatMsg 1.2s cubic-bezier(.77,0,.18,1);
+          }
+        }
+
+        img {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid #f59330;
+          box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+        }
+
+        p {
+          max-width: 500px;
+          padding: 18px 22px;
+          background: #ffffff;
+          border-radius: 0px 20px 20px 20px;
+          color: #404145;
+          font-weight: 430;
+          font-size: 1.08rem;
+          box-shadow: 0 2px 12px rgba(245,147,48,0.07);
+          position: relative;
+          animation: floatMsg 1.2s cubic-bezier(.77,0,.18,1);
+
+          &::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 18px;
+            width: 8px;
+            height: 8px;
+            background: #f59330;
+            border-radius: 50%;
+            opacity: 0.08;
+            display: none;
+          }
+        }
+      }
+    }
+
+    @keyframes floatMsg {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    hr {
+      height: 0;
+      border: 0.5px solid #f7d9b1;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+
+    .write {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+
+      textarea {
+        width: 70vw;
+        min-height: 44px;
+        max-height: 120px;
+        padding: 14px 16px;
+        border: 2px solid #f7d9b1;
+        background: rgba(255,255,255,0.95);
+        color: #9a530b;
+        font-weight: 450;
+        font-size: 1.1rem;
+        border-radius: 12px;
+        resize: vertical;
+        outline: none;
+        box-shadow: 0 2px 8px rgba(245,147,48,0.07);
+        transition: border 0.2s, box-shadow 0.2s;
+        scrollbar-width: thin;
+        scrollbar-color: #f59330 #fffbe6;
+
+        &::placeholder {
+          color: #bfa76a;
+          font-size: 1rem;
+        }
+
+        &:focus {
+          border: 2px solid #f59330;
+          box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+        }
+      }
+
+      button {
+        background: linear-gradient(90deg, #f59330 60%, #9a530b 100%);
+        padding: 16px 0;
+        color: white;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 150px;
+        box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+        transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+          background: linear-gradient(90deg, #9a530b 0%, #f59330 100%);
+          transform: scale(1.05);
+          box-shadow: 0 4px 16px rgba(245,147,48,0.18);
+        }
+      }
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 900px) {
+  .message {
+    .container {
+      width: 98vw;
+      margin: 10px;
+      padding: 16px 4px 10px 4px;
+      .messages {
+        margin: 10px 0;
+        padding: 10px 0;
+        gap: 16px;
+        max-height: 50vh;
+        .item {
+          font-size: 1rem;
+          img {
+            width: 32px;
+            height: 32px;
+          }
+          p {
+            padding: 10px 12px;
+            font-size: 0.98rem;
+          }
+        }
+      }
+      .write {
+        textarea {
+          width: 60vw;
+          font-size: 0.98rem;
+          padding: 8px 8px;
+        }
+        button {
+          width: 90px;
+          font-size: 1rem;
+          padding: 10px 0;
+        }
+      }
+    }
+    &::before, &::after {
+      display: none;
+    }
+  }
+}

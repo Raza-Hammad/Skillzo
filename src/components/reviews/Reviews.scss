@@ -1,0 +1,150 @@
+.reviews {
+    margin-top: 50px;
+  
+    .add {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(120deg, #fffbe6 0%, #f7d9b1 100%);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(245,147,48,0.08), 0 1.5px 6px rgba(0,0,0,0.03);
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: "✍️";
+        position: absolute;
+        top: 18px;
+        right: 28px;
+        font-size: 2.2rem;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        animation: floatPen 3.5s ease-in-out infinite alternate;
+      }
+      @keyframes floatPen {
+        from { transform: translateY(0);}
+        to { transform: translateY(8px);}
+      }
+
+      h3 {
+        font-weight: 600;
+        font-size: 22px;
+        color: #9a530b;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        text-shadow: 0 1px 4px rgba(245,147,48,0.06);
+      }
+  
+      .addForm {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+  
+        input {
+          padding: 18px 20px;
+          font-size: 16px;
+          border: 2px solid #f7d9b1;
+          border-radius: 9px;
+          outline: none;
+          background: rgba(255,255,255,0.85);
+          transition: border 0.2s, box-shadow 0.2s;
+
+          &::placeholder {
+            color: #bfa76a;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+          }
+
+          &:focus {
+            border: 2px solid #f59330;
+            box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+          }
+        }
+
+        .custom-select,
+        select {
+          width: 220px;
+          padding: 14px 18px;
+          font-size: 16px;
+          border: 2px solid #f7d9b1;
+          border-radius: 7px;
+          outline: none;
+          background: rgba(255,255,255,0.92);
+          color: #9a530b;
+          font-weight: 500;
+          transition: border 0.2s, box-shadow 0.2s;
+
+          &:focus {
+            border: 2px solid #f59330;
+            box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+          }
+        }
+
+        .custom-select option,
+        select option {
+          background-color: #fffbe6;
+          color: #9a530b;
+          padding: 10px;
+          font-size: 16px;
+        }
+  
+        button {
+          align-self: flex-end;
+          width: 120px;
+          border-radius: 8px;
+          border: none;
+          padding: 12px 0;
+          color: white;
+          background: linear-gradient(90deg, #f59330 60%, #9a530b 100%);
+          cursor: pointer;
+          font-weight: 600;
+          font-size: 17px;
+          box-shadow: 0 2px 8px rgba(245,147,48,0.10);
+          transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+
+          &:hover {
+            background: linear-gradient(90deg, #9a530b 0%, #f59330 100%);
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(245,147,48,0.18);
+          }
+        }
+      }
+    }
+  
+    hr {
+      height: 0;
+      border: 0.5px solid #f7d9b1;
+      margin: 50px 0px;
+      opacity: 0.7;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .reviews {
+      .add {
+        padding: 14px 8px;
+        h3 {
+          font-size: 17px;
+        }
+        .addForm {
+          input, .custom-select, select {
+            font-size: 14px;
+            padding: 10px 12px;
+          }
+          button {
+            width: 90px;
+            font-size: 15px;
+            padding: 10px 0;
+          }
+        }
+        &::before {
+          font-size: 1.3rem;
+          top: 8px;
+          right: 10px;
+        }
+      }
+    }
+  }
