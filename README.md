@@ -156,7 +156,7 @@ npm install
 
 ### Environment Variables
 
-Create a `.env.local` file in the project root (this file is already listed in `.gitignore`):
+Create a `.env` or `.env.local` file in the project root. Vite automatically loads both; `.env.local` is preferred for machine-specific secrets and is ignored by Git (`.gitignore` already lists `.env`):
 
 ```env
 # URL of the backend API server
@@ -187,7 +187,7 @@ npm run dev
 | Script | Command | Description |
 |---|---|---|
 | `dev` | `vite` | Start Vite dev server with HMR |
-| `build` | `vite build` | Create an optimised production build in `/dist` |
+| `build` | `vite build` | Create an optimized production build in `/dist` |
 | `preview` | `vite preview` | Locally preview the production `/dist` build |
 
 ```bash
@@ -505,7 +505,7 @@ The backend uses **MongoDB**. The following schemas are inferred from the fronte
 npm run build
 ```
 
-This creates an optimised static bundle in the `/dist` directory.
+This creates an optimized static bundle in the `/dist` directory.
 
 ### Environment Setup for Production
 
